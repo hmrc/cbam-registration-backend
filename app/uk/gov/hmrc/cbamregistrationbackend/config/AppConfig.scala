@@ -16,12 +16,28 @@
 
 package uk.gov.hmrc.cbamregistrationbackend.config
 
-import javax.inject.{Inject, Singleton}
 import play.api.Configuration
+import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
+
+import javax.inject.{Inject, Singleton}
+import scala.util.Random
 
 @Singleton
-class AppConfig @Inject() (config: Configuration) {
+class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig) {
   val appName: String = config.get[String]("appName")
 
   val dbTimeToLiveInSeconds: Long = config.get[Int]("mongodb.timeToLiveInSeconds")
+
+  def bearerToken(serviceName: String): String = config.get[String](s"microservice.services.$serviceName.bearer-token")
+
+  private val cdsSubscriptionHost: String    = servicesConfig.baseUrl("cds-subscription")
+  private val cdsSubscriptionBaseUrl: String =
+    s"$cdsSubscriptionHost${config.get[String]("microservice.services.cds-subscription.uri")}"
+  private val cdsRegime: String              = config.get[String]("microservice.services.cds-subscription.regime")
+
+  def getCdsSubscriptionUrl(eori: String): String = {
+    val acknowledgementReference = Random.alphanumeric.take(32).mkString
+    s"$cdsSubscriptionBaseUrl?regime=$cdsRegime&acknowledgementReference=$acknowledgementReference&EORI=$eori"
+  }
+
 }

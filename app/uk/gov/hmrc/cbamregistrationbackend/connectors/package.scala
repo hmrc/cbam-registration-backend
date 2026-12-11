@@ -35,7 +35,7 @@ package object connectors {
     authorizationHeaderCarrier.headers(Seq(HeaderNames.authorisation)) ++ standardHeaders()
   }
 
-  private def standardHeaders()(implicit headerCarrier: HeaderCarrier): Seq[(String, String)] = {
+  private def standardHeaders(): Seq[(String, String)] = {
 
     // HTTP-date format defined by RFC 7231 e.g. Fri, 01 Aug 2020 15:51:38 GMT
     val formatter = DateTimeFormatter
@@ -43,20 +43,13 @@ package object connectors {
       .withZone(ZoneOffset.UTC)
 
     Seq(
-      "X-Forwarded-Host"  -> "MDTP",
-      "Date"              -> ZonedDateTime.now().format(formatter),
-      "X-Correlation-ID"  -> UUID.randomUUID().toString,
-      "X-Conversation-ID" -> {
-        headerCarrier.sessionId
-          .map(sessionId => stripSession(sessionId.value))
-          .getOrElse(UUID.randomUUID().toString)
-      },
-      "Content-Type"      -> "application/json",
-      "Accept"            -> "application/json",
-      "X-Source-System"   -> "DIG"
+      "X-Forwarded-Host" -> "MDTP",
+      "Date"             -> ZonedDateTime.now().format(formatter),
+      "X-Correlation-ID" -> UUID.randomUUID().toString,
+      "Content-Type"     -> "application/json",
+      "Accept"           -> "application/json",
+      "X-Source-System"  -> "DIG"
     )
   }
-
-  private def stripSession(input: String): String = input.replace("session-", "")
 
 }

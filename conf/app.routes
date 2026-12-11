@@ -5,3 +5,5 @@ PUT           /user-answers                           uk.gov.hmrc.cbamregistrati
 POST          /user-answers/create/:credId            uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.create(credId: String)
 DELETE        /user-answers/delete/:credId            uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.delete(credId: String)
 PUT           /user-answers/keep-alive/:credId        uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.keepAlive(credId: String)
+
+GET           /contact-details/:eori                  uk.gov.hmrc.cbamregistrationbackend.controllers.CdsContactDetailsController.getContactInformation(eori: String)

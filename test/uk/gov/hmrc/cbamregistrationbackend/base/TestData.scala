@@ -17,6 +17,7 @@
 package uk.gov.hmrc.cbamregistrationbackend.base
 
 import uk.gov.hmrc.cbamregistrationbackend.models.UserAnswers
+import uk.gov.hmrc.cbamregistrationbackend.models.responses.*
 
 import java.time.{Clock, Instant, ZoneId}
 
@@ -25,6 +26,36 @@ trait TestData {
   val clock: Clock = Clock.fixed(Instant.ofEpochMilli(1718118467838L), ZoneId.of("UTC"))
 
   val testCredId: String = "cred0"
+  val testEori: String   = "GB12345612345678"
+
+  val testEmail: String = "john.doe@example.com"
+  val testPhone: String = "07123456789"
+
+  val testContactInformation: ContactInformation =
+    ContactInformation(
+      streetAndNumber = "18 Arundel Mews",
+      city = "Worthing",
+      postalCode = Some("BN11 5RG"),
+      countryCode = "GB",
+      telephoneNumber = Some(testPhone),
+      emailAddress = testEmail
+    )
+
+  val testResponseCommon: SubscriptionResponseCommon =
+    SubscriptionResponseCommon(
+      statusText = Some("Optional status text from ETMP")
+    )
+
+  def cdsSubscriptionResponse(
+      maybeContactInfo: Option[ContactInformation] = Some(testContactInformation),
+      responseCommon: SubscriptionResponseCommon = testResponseCommon
+  ): CdsSubscriptionResponse =
+    CdsSubscriptionResponse(
+      subscriptionDisplayResponse = SubscriptionDisplayResponse(
+        responseCommon = responseCommon,
+        responseDetail = maybeContactInfo.map(SubscriptionResponseDetail(_))
+      )
+    )
 
   def emptyUserAnswers: UserAnswers = UserAnswers(testCredId, lastUpdated = Instant.now(clock))
 

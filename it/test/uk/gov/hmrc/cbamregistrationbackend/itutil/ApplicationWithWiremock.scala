@@ -43,8 +43,10 @@ trait ApplicationWithWiremock
 
   val extraConfig: Map[String, Any] =
     Map[String, Any](
-      "microservice.services.auth.host" -> WireMockConstants.stubHost,
-      "microservice.services.auth.port" -> WireMockConstants.stubPort
+      "microservice.services.auth.host"             -> WireMockConstants.stubHost,
+      "microservice.services.auth.port"             -> WireMockConstants.stubPort,
+      "microservice.services.cds-subscription.host" -> WireMockConstants.stubHost,
+      "microservice.services.cds-subscription.port" -> WireMockConstants.stubPort
     )
 
   override lazy val app: Application = new GuiceApplicationBuilder()

@@ -28,6 +28,9 @@ class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig
 
   val dbTimeToLiveInSeconds: Long = config.get[Int]("mongodb.timeToLiveInSeconds")
 
+  val sectorInformationCacheTimeToLiveInSeconds: Long =
+    config.get[Int]("mongodb.sectorInformationCacheTimeToLiveInSeconds")
+
   def bearerToken(serviceName: String): String = config.get[String](s"microservice.services.$serviceName.bearer-token")
 
   private val cdsSubscriptionHost: String    = servicesConfig.baseUrl("cds-subscription")
@@ -39,5 +42,11 @@ class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig
     val acknowledgementReference = Random.alphanumeric.take(32).mkString
     s"$cdsSubscriptionBaseUrl?regime=$cdsRegime&acknowledgementReference=$acknowledgementReference&EORI=$eori"
   }
+
+  private val hawkHost: String                  = servicesConfig.baseUrl("hawk")
+  private def hawkUrl(endpoint: String): String =
+    s"$hawkHost${config.get[String](s"microservice.services.hawk.urls.$endpoint")}"
+
+  val sectorInformationUrl: String = hawkUrl("sectorInformation")
 
 }

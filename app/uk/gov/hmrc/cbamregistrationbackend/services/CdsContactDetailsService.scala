@@ -19,7 +19,7 @@ package uk.gov.hmrc.cbamregistrationbackend.services
 import play.api.Logging
 import uk.gov.hmrc.cbamregistrationbackend.connectors.CdsSubscriptionConnector
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.InternalServerError
-import uk.gov.hmrc.cbamregistrationbackend.models.responses.ContactInformation
+import uk.gov.hmrc.cbamregistrationbackend.models.responses.SubscriptionResponseDetail
 import uk.gov.hmrc.cbamregistrationbackend.types.ResultT
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -31,7 +31,7 @@ class CdsContactDetailsService @Inject() (
 )(implicit ec: ExecutionContext)
     extends Logging {
 
-  def getContactInformation(eori: String)(implicit hc: HeaderCarrier): ResultT[ContactInformation] =
+  def getContactInformation(eori: String)(implicit hc: HeaderCarrier): ResultT[SubscriptionResponseDetail] =
     connector
       .getContactInformation(eori)
       .leftMap { error =>
@@ -47,7 +47,7 @@ class CdsContactDetailsService @Inject() (
           )
           Left(InternalServerError)
         } { responseDetail =>
-          Right(responseDetail.contactInformation)
+          Right(responseDetail)
         }
       }
 

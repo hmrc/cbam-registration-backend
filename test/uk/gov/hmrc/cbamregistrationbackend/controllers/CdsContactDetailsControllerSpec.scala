@@ -24,6 +24,7 @@ import play.api.mvc.Result
 import play.api.test.Helpers.{contentAsJson, status}
 import uk.gov.hmrc.cbamregistrationbackend.base.SpecBase
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.{InternalServerError, JsonValidationError, NotFoundError}
+import uk.gov.hmrc.cbamregistrationbackend.models.responses.SubscriptionResponseDetail
 import uk.gov.hmrc.cbamregistrationbackend.services.CdsContactDetailsService
 import uk.gov.hmrc.cbamregistrationbackend.types.ResultT
 
@@ -43,15 +44,18 @@ class CdsContactDetailsControllerSpec extends SpecBase {
     reset(mockCdsContactDetailsService)
   }
 
+  val responseDetail: SubscriptionResponseDetail =
+    cdsSubscriptionResponse().subscriptionDisplayResponse.responseDetail.get
+
   ".getContactInformation" must {
     "return 200 with contact information when returned by the service" in {
       when(mockCdsContactDetailsService.getContactInformation(any())(any()))
-        .thenReturn(ResultT.fromValue(testContactInformation))
+        .thenReturn(ResultT.fromValue(responseDetail))
 
       val result: Future[Result] = controller.getContactInformation(testEori)(fakeRequest)
 
       status(result)        mustBe OK
-      contentAsJson(result) mustBe Json.toJson(testContactInformation)
+      contentAsJson(result) mustBe Json.toJson(responseDetail)
 
       verify(mockCdsContactDetailsService, times(1)).getContactInformation(eqTo(testEori))(any())
     }

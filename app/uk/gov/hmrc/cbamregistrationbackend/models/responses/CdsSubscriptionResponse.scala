@@ -42,7 +42,8 @@ object SubscriptionResponseCommon {
 }
 
 case class SubscriptionResponseDetail(
-    contactInformation: ContactInformation
+    contactInformation: ContactInformation,
+    CDSFullName: String
 )
 
 object SubscriptionResponseDetail {

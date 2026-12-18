@@ -21,6 +21,7 @@ import uk.gov.hmrc.cbamregistrationbackend.config.AppConfig
 import uk.gov.hmrc.cbamregistrationbackend.models.sectorRetrieval.{AllSectorInformation, CachedSectorInformation}
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
+import uk.gov.hmrc.cbamregistrationbackend.utils.Extensions.mapFutOpt
 
 import java.time.{Clock, Instant}
 import java.util.concurrent.TimeUnit
@@ -56,7 +57,7 @@ class SectorInformationRepository @Inject() (
     collection
       .find(byCacheId)
       .headOption()
-      .map(_.map(_.sectorInformation))
+      .mapFutOpt(_.sectorInformation)
 
   def set(sectorInformation: AllSectorInformation): Future[Boolean] =
     collection

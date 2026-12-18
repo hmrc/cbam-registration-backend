@@ -14,21 +14,13 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.cbamregistrationbackend.config
+package uk.gov.hmrc.cbamregistrationbackend.utils
 
-import uk.gov.hmrc.cbamregistrationbackend.base.SpecBase
+import scala.concurrent.{ExecutionContext, Future}
 
-class AppConfigSpec extends SpecBase {
+object Extensions {
 
-  val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
+  extension [T, R](futOpt: Future[Option[T]])
+    def mapFutOpt(f: T => R)(implicit ec: ExecutionContext): Future[Option[R]] = futOpt.map(_.map(f))
 
-  "AppConfig" must {
-    "build the HAWK sector information url" in {
-      appConfig.sectorInformationUrl mustBe "http://localhost:11014/sectors/information"
-    }
-
-    "read the sector information cache time to live" in {
-      appConfig.sectorInformationCacheTimeToLiveInSeconds mustBe 604800L
-    }
-  }
 }

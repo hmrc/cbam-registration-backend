@@ -46,7 +46,9 @@ trait ApplicationWithWiremock
       "microservice.services.auth.host"             -> WireMockConstants.stubHost,
       "microservice.services.auth.port"             -> WireMockConstants.stubPort,
       "microservice.services.cds-subscription.host" -> WireMockConstants.stubHost,
-      "microservice.services.cds-subscription.port" -> WireMockConstants.stubPort
+      "microservice.services.cds-subscription.port" -> WireMockConstants.stubPort,
+      "microservice.services.hawk.host"             -> WireMockConstants.stubHost,
+      "microservice.services.hawk.port"             -> WireMockConstants.stubPort
     )
 
   override lazy val app: Application = new GuiceApplicationBuilder()

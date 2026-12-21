@@ -54,16 +54,14 @@ class SectorInformationServiceSpec extends SpecBase {
         service.getAllSectorInformation().value.futureValue mustBe Right(testAllSectorInformation)
 
         verify(mockRepository, times(1)).get()
-        verify(mockRepository, never()).clear()
         verify(mockRepository, never()).set(any())
         verify(mockConnector, never()).getAllSectorInformation()(any())
       }
     }
 
     "nothing is cached" must {
-      "clear the cache, retrieve the sector information, cache it, then return it from the cache" in {
+      "retrieve the sector information, cache it, then return it from the cache" in {
         stubEmptyCacheThenCached()
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromValue(testAllSectorInformation))
         when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -71,7 +69,6 @@ class SectorInformationServiceSpec extends SpecBase {
 
         val order = Mockito.inOrder(mockRepository, mockConnector)
         order.verify(mockRepository).get()
-        order.verify(mockRepository).clear()
         order.verify(mockConnector).getAllSectorInformation()(any())
         order.verify(mockRepository).set(eqTo(testAllSectorInformation))
         order.verify(mockRepository).get()
@@ -79,29 +76,16 @@ class SectorInformationServiceSpec extends SpecBase {
 
       "return the connector error and not update the cache when the connector fails" in {
         when(mockRepository.get()).thenReturn(Future.successful(None))
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromError(JsonValidationError))
 
         service.getAllSectorInformation().value.futureValue mustBe Left(JsonValidationError)
 
         verify(mockRepository, times(1)).get()
-        verify(mockRepository, times(1)).clear()
-        verify(mockRepository, never()).set(any())
-      }
-
-      "return InternalServerError and not call the connector when clearing the cache fails" in {
-        when(mockRepository.get()).thenReturn(Future.successful(None))
-        when(mockRepository.clear()).thenReturn(Future.failed(mongoFailure))
-
-        service.getAllSectorInformation().value.futureValue mustBe Left(InternalServerError)
-
-        verify(mockConnector, never()).getAllSectorInformation()(any())
         verify(mockRepository, never()).set(any())
       }
 
       "return InternalServerError when updating the cache fails" in {
         when(mockRepository.get()).thenReturn(Future.successful(None))
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromValue(testAllSectorInformation))
         when(mockRepository.set(any())).thenReturn(Future.failed(mongoFailure))
 
@@ -112,7 +96,6 @@ class SectorInformationServiceSpec extends SpecBase {
 
       "return InternalServerError when the cache is still empty after a successful refresh" in {
         when(mockRepository.get()).thenReturn(Future.successful(None))
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromValue(testAllSectorInformation))
         when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -127,7 +110,6 @@ class SectorInformationServiceSpec extends SpecBase {
         when(mockRepository.get())
           .thenReturn(Future.successful(None))
           .thenReturn(Future.failed(mongoFailure))
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromValue(testAllSectorInformation))
         when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -143,13 +125,11 @@ class SectorInformationServiceSpec extends SpecBase {
         when(mockRepository.get())
           .thenReturn(Future.failed(mongoFailure))
           .thenReturn(Future.successful(Some(testAllSectorInformation)))
-        when(mockRepository.clear()).thenReturn(Future.successful(true))
         when(mockConnector.getAllSectorInformation()(any())).thenReturn(ResultT.fromValue(testAllSectorInformation))
         when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
         service.getAllSectorInformation().value.futureValue mustBe Right(testAllSectorInformation)
 
-        verify(mockRepository, times(1)).clear()
         verify(mockConnector, times(1)).getAllSectorInformation()(any())
         verify(mockRepository, times(1)).set(eqTo(testAllSectorInformation))
       }

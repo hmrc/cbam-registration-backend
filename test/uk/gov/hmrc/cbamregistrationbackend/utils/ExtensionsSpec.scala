@@ -30,7 +30,9 @@ class ExtensionsSpec extends SpecBase {
       }
 
       "allow the function to change the type of the value" in {
-        Future.successful(Some(testAllSectorInformation)).mapFutOpt(_.countryCodes).futureValue mustBe Some(testCountryCodes)
+        Future.successful(Some(testAllSectorInformation)).mapFutOpt(_.countryCodes).futureValue mustBe Some(
+          testCountryCodes
+        )
       }
     }
 
@@ -44,7 +46,7 @@ class ExtensionsSpec extends SpecBase {
         }
 
         result.futureValue mustBe None
-        called mustBe false
+        called             mustBe false
       }
     }
 
@@ -59,7 +61,7 @@ class ExtensionsSpec extends SpecBase {
         }
 
         result.failed.futureValue mustBe failure
-        called mustBe false
+        called                    mustBe false
       }
     }
 

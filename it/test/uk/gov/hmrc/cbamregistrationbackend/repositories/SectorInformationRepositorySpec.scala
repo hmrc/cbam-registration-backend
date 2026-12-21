@@ -48,7 +48,7 @@ class SectorInformationRepositorySpec
 
   private val cacheId = "sector-information"
 
-  private val timeToLiveInSeconds = 604800L
+  private val timeToLiveInSeconds = 2592000L
 
   private val mockAppConfig = mock[AppConfig]
   when(mockAppConfig.sectorInformationCacheTimeToLiveInSeconds) thenReturn timeToLiveInSeconds

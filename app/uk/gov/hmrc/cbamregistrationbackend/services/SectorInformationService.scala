@@ -36,7 +36,6 @@ class SectorInformationService @Inject() (
 
   private def refreshCache()(implicit hc: HeaderCarrier): ResultT[Unit] =
     for {
-      _                 <- clearCacheT()
       sectorInformation <- connector.getAllSectorInformation().leftMap { error =>
                              logger.warn(
                                s"[SectorInformationService][refreshCache] Error getting sector information from HAWK: $error"
@@ -45,19 +44,6 @@ class SectorInformationService @Inject() (
                            }
       _                 <- setCacheT(sectorInformation)
     } yield ()
-
-  private def clearCacheT(): ResultT[Unit] =
-    ResultT.fromFuture(
-      repository
-        .clear()
-        .map(_ => Right(()))
-        .recover { case NonFatal(e) =>
-          logger.error(
-            s"[SectorInformationService][refreshCache] Error clearing sector information cache: ${e.getMessage}"
-          )
-          Left(InternalServerError)
-        }
-    )
 
   private def setCacheT(sectorInformation: AllSectorInformation) =
     ResultT.fromFuture(

@@ -66,6 +66,9 @@ trait TestData {
   val testAluminiumSector: Sector = Sector("Aluminium", Seq(testAluminiumCommodity))
   val testCementSector: Sector    = Sector("Cement", Seq(testCementCommodity))
 
+  val testIronAndSteelCommodity: Commodity = Commodity("7208100000", "Hot-rolled flat steel coils", 1.75)
+  val testIronAndSteelSector: Sector       = Sector("Iron and steel", Seq(testIronAndSteelCommodity))
+
   val testCountryCodes: Seq[String] = Seq("AT", "BE", "UK")
 
   val testAllSectorInformation: AllSectorInformation =

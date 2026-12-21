@@ -104,6 +104,21 @@ class SectorInformationControllerSpec extends SpecBase {
       contentAsJson(result) mustBe Json.toJson(Seq(testAluminiumCommodity))
     }
 
+    "match a hyphenated sector name in the url to the sector name with spaces" in {
+      val sectorInformation =
+        testAllSectorInformation.copy(sectors = testAllSectorInformation.sectors :+ testIronAndSteelSector)
+
+      when(mockSectorInformationService.getAllSectorInformation()(any()))
+        .thenReturn(ResultT.fromValue(sectorInformation))
+
+      val result: Future[Result] = controller.getCommodities("iron-and-steel")(fakeRequest)
+
+      status(result)        mustBe OK
+      contentAsJson(result) mustBe Json.toJson(Seq(testIronAndSteelCommodity))
+
+      verify(mockSectorInformationService, times(1)).getAllSectorInformation()(any())
+    }
+
     "return 404 when the sector does not exist" in {
       when(mockSectorInformationService.getAllSectorInformation()(any()))
         .thenReturn(ResultT.fromValue(testAllSectorInformation))

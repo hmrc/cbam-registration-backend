@@ -21,7 +21,7 @@ import play.api.libs.json.{Json, OFormat}
 case class Commodity(
     commodityCode: String,
     commodityDescription: String,
-    defaultValue: Int
+    defaultValue: BigDecimal
 )
 
 object Commodity {

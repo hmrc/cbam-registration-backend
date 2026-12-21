@@ -41,7 +41,7 @@ class SectorInformationController @Inject (
     sectorInformationService.getAllSectorInformation().value.map {
       case Right(sectorInformation) =>
         sectorInformation.sectors
-          .find(_.sectorName.equalsIgnoreCase(sectorName))
+          .find(_.sectorName.equalsIgnoreCase(sectorName.replace(' ', '-')))
           .fold(NotFound)(sector => Ok(Json.toJson(sector.commodities)))
       case Left(_)                  => InternalServerError
     }

@@ -25,7 +25,7 @@ class CommoditySpec extends SpecBase {
     val json = Json.obj(
       "commodityCode"        -> "7601100000",
       "commodityDescription" -> "Unwrought non-alloy aluminium",
-      "defaultValue"         -> 3
+      "defaultValue"         -> 3.25
     )
 
     "write to json" in {
@@ -34,6 +34,12 @@ class CommoditySpec extends SpecBase {
 
     "read from json" in {
       json.validate[Commodity] mustBe JsSuccess(testAluminiumCommodity)
+    }
+
+    "read from json when defaultValue is a whole number" in {
+      (json + ("defaultValue" -> Json.toJson(3))).validate[Commodity] mustBe JsSuccess(
+        testAluminiumCommodity.copy(defaultValue = 3)
+      )
     }
 
     "fail to read from json when a field is missing" in {

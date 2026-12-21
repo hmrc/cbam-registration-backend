@@ -60,8 +60,8 @@ trait TestData {
 
   def emptyUserAnswers: UserAnswers = UserAnswers(testCredId, lastUpdated = Instant.now(clock))
 
-  val testAluminiumCommodity: Commodity = Commodity("7601100000", "Unwrought non-alloy aluminium", 3)
-  val testCementCommodity: Commodity    = Commodity("2523100000", "Cement clinkers", 2)
+  val testAluminiumCommodity: Commodity = Commodity("7601100000", "Unwrought non-alloy aluminium", 3.25)
+  val testCementCommodity: Commodity    = Commodity("2523100000", "Cement clinkers", 2.5)
 
   val testAluminiumSector: Sector = Sector("Aluminium", Seq(testAluminiumCommodity))
   val testCementSector: Sector    = Sector("Cement", Seq(testCementCommodity))

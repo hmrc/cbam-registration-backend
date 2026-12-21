@@ -30,7 +30,7 @@ class AllSectorInformationSpec extends SpecBase {
             Json.obj(
               "commodityCode"        -> "7601100000",
               "commodityDescription" -> "Unwrought non-alloy aluminium",
-              "defaultValue"         -> 3
+              "defaultValue"         -> 3.25
             )
           )
         ),
@@ -40,7 +40,7 @@ class AllSectorInformationSpec extends SpecBase {
             Json.obj(
               "commodityCode"        -> "2523100000",
               "commodityDescription" -> "Cement clinkers",
-              "defaultValue"         -> 2
+              "defaultValue"         -> 2.5
             )
           )
         )

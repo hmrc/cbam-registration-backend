@@ -28,7 +28,7 @@ class SectorSpec extends SpecBase {
         Json.obj(
           "commodityCode"        -> "7601100000",
           "commodityDescription" -> "Unwrought non-alloy aluminium",
-          "defaultValue"         -> 3
+          "defaultValue"         -> 3.25
         )
       )
     )

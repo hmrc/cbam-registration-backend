@@ -24,6 +24,7 @@ import play.api.mvc.Result
 import play.api.test.Helpers.{contentAsJson, status}
 import uk.gov.hmrc.cbamregistrationbackend.base.SpecBase
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.{InternalServerError, JsonValidationError, NotFoundError}
+import uk.gov.hmrc.cbamregistrationbackend.models.sectorRetrieval.Sector
 import uk.gov.hmrc.cbamregistrationbackend.services.SectorInformationService
 import uk.gov.hmrc.cbamregistrationbackend.types.ResultT
 
@@ -101,6 +102,29 @@ class SectorInformationControllerSpec extends SpecBase {
 
       status(result)        mustBe OK
       contentAsJson(result) mustBe Json.toJson(Seq(testAluminiumCommodity))
+    }
+
+    "replace spaces in the requested sector name with hyphens before matching" in {
+      val hyphenatedSector = Sector("Iron-and-steel", Seq(testAluminiumCommodity))
+
+      when(mockSectorInformationService.getAllSectorInformation()(any()))
+        .thenReturn(ResultT.fromValue(testAllSectorInformation.copy(sectors = Seq(hyphenatedSector))))
+
+      val result: Future[Result] = controller.getCommodities("Iron and steel")(fakeRequest)
+
+      status(result)        mustBe OK
+      contentAsJson(result) mustBe Json.toJson(Seq(testAluminiumCommodity))
+    }
+
+    "return 404 when the requested sector name only matches a sector name containing spaces" in {
+      val spacedSector = Sector("Iron and steel", Seq(testAluminiumCommodity))
+
+      when(mockSectorInformationService.getAllSectorInformation()(any()))
+        .thenReturn(ResultT.fromValue(testAllSectorInformation.copy(sectors = Seq(spacedSector))))
+
+      val result: Future[Result] = controller.getCommodities("Iron and steel")(fakeRequest)
+
+      status(result) mustBe NOT_FOUND
     }
 
     "return 404 when the sector does not exist" in {

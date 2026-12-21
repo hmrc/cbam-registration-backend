@@ -21,6 +21,7 @@ import org.mockito.Mockito.{reset, times, verify, when}
 import uk.gov.hmrc.cbamregistrationbackend.base.SpecBase
 import uk.gov.hmrc.cbamregistrationbackend.connectors.CdsSubscriptionConnector
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.{InternalServerError, JsonValidationError}
+import uk.gov.hmrc.cbamregistrationbackend.models.responses.SubscriptionResponseDetail
 import uk.gov.hmrc.cbamregistrationbackend.services.CdsContactDetailsService
 import uk.gov.hmrc.cbamregistrationbackend.types.ResultT
 
@@ -35,6 +36,9 @@ class CdsContactDetailsServiceSpec extends SpecBase {
     reset(mockConnector)
   }
 
+  val responseDetail: SubscriptionResponseDetail =
+    cdsSubscriptionResponse().subscriptionDisplayResponse.responseDetail.get
+
   ".getContactInformation" must {
     "return contact information when the API response contains responseDetail" in {
       when(mockConnector.getContactInformation(any())(any()))
@@ -42,7 +46,7 @@ class CdsContactDetailsServiceSpec extends SpecBase {
 
       val result = service.getContactInformation(testEori)
 
-      result.value.futureValue mustBe Right(testContactInformation)
+      result.value.futureValue mustBe Right(responseDetail)
 
       verify(mockConnector, times(1)).getContactInformation(eqTo(testEori))(any())
     }

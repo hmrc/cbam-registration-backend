@@ -53,7 +53,7 @@ trait TestData {
     CdsSubscriptionResponse(
       subscriptionDisplayResponse = SubscriptionDisplayResponse(
         responseCommon = responseCommon,
-        responseDetail = maybeContactInfo.map(SubscriptionResponseDetail(_))
+        responseDetail = maybeContactInfo.map(SubscriptionResponseDetail(_, "Donald Duck"))
       )
     )
 

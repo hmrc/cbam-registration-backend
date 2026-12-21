@@ -70,9 +70,13 @@ https://www.staging.tax.service.gov.uk/auth-login-stub/gg-sign-in?continue=/cbam
     - CDS enrolment but no CBAM enrolment
     - CDS and CBAM enrolments
 
-CDS enrolment details: HMRC-CUS-ORG, EORI, <EORI number, e.g. GB12345612345678>
+CDS and CBAM enrolment details:
 
-CBAM enrolment details: HMRC-CBAM-ORG, EORI, <EORI number, e.g. GB12345612345678>
+| Enrolment key | Identifier name | Identifier value                     |
+|---------------|-----------------|--------------------------------------|
+| HMRC-CUS-ORG  | EORINumber      | <EORI number, e.g. GB12345612345678> |
+| HMRC-CBAM-ORG | EORINumber      | <EORI number, e.g. GB12345612345678> |
+
 
 ### Running tests
 

@@ -31,6 +31,10 @@ class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig
   val sectorInformationCacheTimeToLiveInSeconds: Long =
     config.get[Int]("mongodb.sectorInformationCacheTimeToLiveInSeconds")
 
+  val cbamEnrolmentKey: String  = config.get[String]("enrolments.enrolmentKey.cbam")
+  val cdsEnrolmentKey: String   = config.get[String]("enrolments.enrolmentKey.cds")
+  val eoriIdentifierKey: String = config.get[String]("enrolments.identifierKey.eori")
+
   def bearerToken(serviceName: String): String = config.get[String](s"microservice.services.$serviceName.bearer-token")
 
   private val cdsSubscriptionHost: String    = servicesConfig.baseUrl("cds-subscription")

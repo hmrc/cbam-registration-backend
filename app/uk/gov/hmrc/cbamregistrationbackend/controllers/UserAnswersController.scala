@@ -19,6 +19,7 @@ package uk.gov.hmrc.cbamregistrationbackend.controllers
 import play.api.Logging
 import play.api.libs.json.*
 import play.api.mvc.*
+import uk.gov.hmrc.cbamregistrationbackend.controllers.actions.{AuthorisedAction, CheckCredIdAction}
 import uk.gov.hmrc.cbamregistrationbackend.models.UserAnswers
 import uk.gov.hmrc.cbamregistrationbackend.repositories.{UpdateFailure, UpdateSuccess, UserAnswersRepository}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
@@ -28,6 +29,8 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class UserAnswersController @Inject() (
+    authorise: AuthorisedAction,
+    checkCredId: CheckCredIdAction,
     userAnswersRepository: UserAnswersRepository,
     clock: Clock,
     override val controllerComponents: ControllerComponents
@@ -35,10 +38,8 @@ class UserAnswersController @Inject() (
     extends BackendController(controllerComponents)
     with Logging {
 
-  // TODO: Use actions to check user is authorised and has the right credId
-
   def get(credId: String): Action[AnyContent] =
-    Action.async { implicit request =>
+    (authorise andThen checkCredId(credId)).async { implicit request =>
       userAnswersRepository.get(credId).map {
         case Some(userAnswers) => Ok(Json.toJson(userAnswers))
         case None              => NotFound
@@ -46,21 +47,25 @@ class UserAnswersController @Inject() (
     }
 
   def set(): Action[JsValue] =
-    Action(parse.json).async { implicit request =>
+    authorise(parse.json).async { implicit request =>
       withJsonBody[UserAnswers] { userAnswers =>
-        userAnswersRepository.set(userAnswers).map {
-          case UpdateSuccess => Ok
-          case UpdateFailure =>
-            logger.warn(
-              s"[UserAnswersController][set] No user answers record to be updated for credId ${userAnswers.credId}"
-            )
-            NotFound
-        }
+        checkCredId(userAnswers.credId).invokeBlock[JsValue](
+          request,
+          implicit request =>
+            userAnswersRepository.set(userAnswers).map {
+              case UpdateSuccess => Ok
+              case UpdateFailure =>
+                logger.warn(
+                  s"[UserAnswersController][set] No user answers record to be updated for credId ${userAnswers.credId}"
+                )
+                NotFound
+            }
+        )
       }
     }
 
   def create(credId: String): Action[AnyContent] =
-    Action.async { implicit request =>
+    (authorise andThen checkCredId(credId)).async { implicit request =>
       val newUserAnswers = UserAnswers(
         credId = credId,
         lastUpdated = Instant.now(clock)
@@ -77,7 +82,7 @@ class UserAnswersController @Inject() (
     }
 
   def delete(credId: String): Action[AnyContent] =
-    Action.async { implicit request =>
+    (authorise andThen checkCredId(credId)).async { implicit request =>
       userAnswersRepository.clear(credId).map { _ =>
         logger.info(s"[UserAnswersController][delete] Cleared user answers for credId $credId")
         Ok
@@ -85,7 +90,7 @@ class UserAnswersController @Inject() (
     }
 
   def keepAlive(credId: String): Action[AnyContent] =
-    Action.async { implicit request =>
+    (authorise andThen checkCredId(credId)).async { implicit request =>
       userAnswersRepository
         .keepAlive(credId)
         .map(_ => Ok)

@@ -1,13 +1,13 @@
 # microservice specific routes
 
-GET           /user-answers/:credId                   uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.get(credId: String)
-PUT           /user-answers                           uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.set()
-POST          /user-answers/create/:credId            uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.create(credId: String)
-DELETE        /user-answers/delete/:credId            uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.delete(credId: String)
-PUT           /user-answers/keep-alive/:credId        uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.keepAlive(credId: String)
+GET           /user-answers/:credId                                      uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.get(credId: String)
+PUT           /user-answers                                              uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.set()
+POST          /user-answers/create/:credId                               uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.create(credId: String)
+DELETE        /user-answers/delete/:credId                               uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.delete(credId: String)
+PUT           /user-answers/keep-alive/:credId                           uk.gov.hmrc.cbamregistrationbackend.controllers.UserAnswersController.keepAlive(credId: String)
 
-GET           /contact-details/:eori                  uk.gov.hmrc.cbamregistrationbackend.controllers.CdsContactDetailsController.getContactInformation(eori: String)
+GET           /contact-details/:eori                                     uk.gov.hmrc.cbamregistrationbackend.controllers.CdsContactDetailsController.getContactInformation(eori: String)
 
-GET           /sector-information/sectors                           uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getSectors
-GET           /sector-information/sectors/:sectorName/commodities   uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCommodities(sectorName: String)
-GET           /sector-information/country-codes                     uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCountryCodes
+GET           /sector-information/sectors                                uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getSectors
+GET           /sector-information/sectors/:sectorName/commodities        uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCommodities(sectorName: String)
+GET           /sector-information/country-codes                          uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCountryCodes

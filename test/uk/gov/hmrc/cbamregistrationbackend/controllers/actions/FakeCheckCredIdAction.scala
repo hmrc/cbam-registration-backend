@@ -33,6 +33,6 @@ class FakeCheckCredIdActionImpl extends ActionFilter[IdentifierRequest] {
 }
 
 class FakeCheckCredIdAction(implicit executionContext: ExecutionContext) extends CheckCredIdAction()(executionContext) {
-  override def apply(eori: String): ActionFilter[IdentifierRequest] =
+  override def apply(credId: String): ActionFilter[IdentifierRequest] =
     new FakeCheckCredIdActionImpl()
 }

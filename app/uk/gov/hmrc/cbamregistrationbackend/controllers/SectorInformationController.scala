@@ -18,6 +18,7 @@ package uk.gov.hmrc.cbamregistrationbackend.controllers
 
 import play.api.libs.json.*
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
+import uk.gov.hmrc.cbamregistrationbackend.controllers.actions.AuthorisedAction
 import uk.gov.hmrc.cbamregistrationbackend.services.SectorInformationService
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
@@ -26,18 +27,19 @@ import scala.concurrent.ExecutionContext
 
 class SectorInformationController @Inject (
     cc: ControllerComponents,
+    authorise: AuthorisedAction,
     sectorInformationService: SectorInformationService
 )(implicit ec: ExecutionContext)
     extends BackendController(cc) {
 
-  def getSectors: Action[AnyContent] = Action.async { implicit request =>
+  def getSectors: Action[AnyContent] = authorise.async { implicit request =>
     sectorInformationService.getAllSectorInformation().value.map {
       case Right(sectorInformation) => Ok(Json.toJson(sectorInformation.sectors.map(_.sectorName)))
       case Left(_)                  => InternalServerError
     }
   }
 
-  def getCommodities(sectorName: String): Action[AnyContent] = Action.async { implicit request =>
+  def getCommodities(sectorName: String): Action[AnyContent] = authorise.async { implicit request =>
     sectorInformationService.getAllSectorInformation().value.map {
       case Right(sectorInformation) =>
         sectorInformation.sectors
@@ -47,7 +49,7 @@ class SectorInformationController @Inject (
     }
   }
 
-  def getCountryCodes: Action[AnyContent] = Action.async { implicit request =>
+  def getCountryCodes: Action[AnyContent] = authorise.async { implicit request =>
     sectorInformationService.getAllSectorInformation().value.map {
       case Right(sectorInformation) => Ok(Json.toJson(sectorInformation.countryCodes))
       case Left(_)                  => InternalServerError

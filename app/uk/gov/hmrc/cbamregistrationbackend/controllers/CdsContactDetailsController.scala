@@ -18,6 +18,7 @@ package uk.gov.hmrc.cbamregistrationbackend.controllers
 
 import play.api.libs.json.*
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
+import uk.gov.hmrc.cbamregistrationbackend.controllers.actions.{AuthorisedAction, CheckEoriAction}
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.NotFoundError
 import uk.gov.hmrc.cbamregistrationbackend.services.CdsContactDetailsService
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
@@ -27,16 +28,19 @@ import scala.concurrent.ExecutionContext
 
 class CdsContactDetailsController @Inject (
     cc: ControllerComponents,
+    authorise: AuthorisedAction,
+    checkEori: CheckEoriAction,
     cdsContactDetailsService: CdsContactDetailsService
 )(implicit ec: ExecutionContext)
     extends BackendController(cc) {
 
-  def getContactInformation(eori: String): Action[AnyContent] = Action.async { implicit request =>
-    cdsContactDetailsService.getContactInformation(eori).value.map {
-      case Right(contactInformation) => Ok(Json.toJson(contactInformation))
-      case Left(NotFoundError)       => NotFound
-      case Left(_)                   => InternalServerError
+  def getContactInformation(eori: String): Action[AnyContent] =
+    (authorise andThen checkEori(eori)).async { implicit request =>
+      cdsContactDetailsService.getContactInformation(eori).value.map {
+        case Right(contactInformation) => Ok(Json.toJson(contactInformation))
+        case Left(NotFoundError)       => NotFound
+        case Left(_)                   => InternalServerError
+      }
     }
-  }
 
 }

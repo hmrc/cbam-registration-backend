@@ -24,7 +24,6 @@ import play.api.mvc.Result
 import play.api.test.Helpers.{contentAsJson, status}
 import uk.gov.hmrc.cbamregistrationbackend.base.SpecBase
 import uk.gov.hmrc.cbamregistrationbackend.models.errors.{InternalServerError, JsonValidationError, NotFoundError}
-import uk.gov.hmrc.cbamregistrationbackend.models.sectorRetrieval.Sector
 import uk.gov.hmrc.cbamregistrationbackend.services.SectorInformationService
 import uk.gov.hmrc.cbamregistrationbackend.types.ResultT
 
@@ -36,6 +35,7 @@ class SectorInformationControllerSpec extends SpecBase {
 
   val controller = new SectorInformationController(
     cc,
+    fakeAuthorisedAction,
     mockSectorInformationService
   )
 

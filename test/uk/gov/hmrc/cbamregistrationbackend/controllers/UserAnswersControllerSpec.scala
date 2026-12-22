@@ -32,6 +32,8 @@ class UserAnswersControllerSpec extends SpecBase {
   val mockUserAnswersRepository: UserAnswersRepository = mock[UserAnswersRepository]
 
   val controller = new UserAnswersController(
+    fakeAuthorisedAction,
+    fakeCheckCredIdAction,
     mockUserAnswersRepository,
     clock,
     cc

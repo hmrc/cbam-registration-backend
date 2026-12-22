@@ -17,6 +17,7 @@
 package uk.gov.hmrc.cbamregistrationbackend.config
 
 import com.google.inject.AbstractModule
+import uk.gov.hmrc.cbamregistrationbackend.controllers.actions.{AuthorisedAction, BaseAuthorisedAction}
 
 import java.time.{Clock, ZoneOffset}
 
@@ -24,6 +25,7 @@ class Module extends AbstractModule {
 
   override def configure(): Unit = {
     bind(classOf[Clock]).toInstance(Clock.systemDefaultZone.withZone(ZoneOffset.UTC))
+    bind(classOf[AuthorisedAction]).to(classOf[BaseAuthorisedAction]).asEagerSingleton()
     bind(classOf[AppConfig]).asEagerSingleton()
   }
 }

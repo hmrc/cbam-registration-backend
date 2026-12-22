@@ -36,6 +36,8 @@ class CdsContactDetailsControllerSpec extends SpecBase {
 
   val controller = new CdsContactDetailsController(
     cc,
+    fakeAuthorisedAction,
+    fakeCheckEoriAction,
     mockCdsContactDetailsService
   )
 

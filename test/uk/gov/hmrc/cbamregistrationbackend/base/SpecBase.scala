@@ -28,6 +28,7 @@ import play.api.libs.json.JsValue
 import play.api.mvc.{AnyContentAsEmpty, ControllerComponents, PlayBodyParsers}
 import play.api.test.Helpers.stubControllerComponents
 import play.api.test.{DefaultAwaitTimeout, FakeHeaders, FakeRequest}
+import uk.gov.hmrc.cbamregistrationbackend.controllers.actions.{FakeAuthorisedAction, FakeCheckCredIdAction, FakeCheckEoriAction}
 import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.ExecutionContext
@@ -54,6 +55,9 @@ trait SpecBase
   val cc: ControllerComponents                         = stubControllerComponents()
   val fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
   val bodyParsers: PlayBodyParsers                     = app.injector.instanceOf[PlayBodyParsers]
+  val fakeAuthorisedAction                             = new FakeAuthorisedAction(bodyParsers)
+  val fakeCheckCredIdAction                            = new FakeCheckCredIdAction()
+  val fakeCheckEoriAction                              = new FakeCheckEoriAction()
 
   def fakeRequestWithJsonBody(json: JsValue): FakeRequest[JsValue] = FakeRequest("", "/", FakeHeaders(), json)
 

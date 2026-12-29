@@ -74,4 +74,5 @@ trait TestData {
   val testAllSectorInformation: AllSectorInformation =
     AllSectorInformation(Seq(testAluminiumSector, testCementSector), testCountryCodes)
 
+  val testRegistrationDetails = RegistrationDetails("ABCDE1234567890")
 }

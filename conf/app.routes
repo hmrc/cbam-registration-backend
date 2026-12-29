@@ -11,3 +11,5 @@ GET           /contact-details/:eori                                     uk.gov.
 GET           /sector-information/sectors                                uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getSectors
 GET           /sector-information/sectors/:sectorName/commodities        uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCommodities(sectorName: String)
 GET           /sector-information/country-codes                          uk.gov.hmrc.cbamregistrationbackend.controllers.SectorInformationController.getCountryCodes
+
+GET           /registration-details/:eori                                uk.gov.hmrc.cbamregistrationbackend.controllers.RegistrationDetailsController.getRegistrationDetails(eori: String)

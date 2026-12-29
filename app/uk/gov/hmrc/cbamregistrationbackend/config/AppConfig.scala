@@ -47,6 +47,12 @@ class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig
     s"$cdsSubscriptionBaseUrl?regime=$cdsRegime&acknowledgementReference=$acknowledgementReference&EORI=$eori"
   }
 
+  private val registrationHost: String           = servicesConfig.baseUrl("registration-details")
+  private val registrationDetailsBaseUrl: String =
+    s"$registrationHost${config.get[String]("microservice.services.registration-details.uri")}"
+
+  def getRegistrationDetailsUrl(eori: String): String = s"$registrationDetailsBaseUrl?EORI=$eori"
+
   private val hawkHost: String                  = servicesConfig.baseUrl("hawk")
   private def hawkUrl(endpoint: String): String =
     s"$hawkHost${config.get[String](s"microservice.services.hawk.urls.$endpoint")}"
